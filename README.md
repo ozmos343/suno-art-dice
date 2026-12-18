@@ -10,5 +10,8 @@ merged with curated world/micro genres (circus/vaudeville/cabaret lanes
 seeded 2026-12-17) + suno tag vocabularies. 8,502 tags total at birth.
 not literally every genre on earth. yet.
 
-status: toy. intended host suno-art-dice.toys.casuconsulto.click.
+status: toy, live at https://suno-art-dice.toys.casuconsulto.click/
+(also https://ozmos343.github.io/suno-art-dice/). toys copy uses
+absolute /assets/ paths + noindex; this repo keeps relative paths for
+the github pages subpath.
 rebuild data: `python3 tools/build_data.py`
