@@ -57,7 +57,7 @@ function refreshTemplates(){
  $("customList").innerHTML=custom.map((c,i)=>`<li>${c.name}: ${c.cats.join(' × ')} <button data-d="${i}">delete</button></li>`).join('');
  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{custom.splice(+b.dataset.d,1);localStorage.setItem('dice-templates',JSON.stringify(custom));refreshTemplates();});
 }
-fetch('/assets/data.json').then(r=>r.json()).then(d=>{
+fetch('assets/data.json').then(r=>r.json()).then(d=>{
  DATA=d;
  $("counts").textContent=Object.entries(d).map(([k,v])=>`${k} ${v.length.toLocaleString()}`).join(' · ')+` · total ${Object.values(d).reduce((a,v)=>a+v.length,0).toLocaleString()} tags`;
  refreshTemplates(); setTemplate(TEMPLATES["genre mashup (2 lanes)"]); renderHistory();
