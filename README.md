@@ -1,24 +1,68 @@
 # suno art dice
 
-art dice for suno: mash genre lanes, aesthetics, instruments, vocals,
-production, mood, rhythm, era, structure metatags, and wildcards into a
-style prompt under 1000 chars. lock slots, reroll slots, build your own
-templates (localStorage), history + favorites, full dataset browser.
-theatrical slot-machine roll: fullscreen wheels, randomized rates/
-finish order, locks hold, tap/esc to skip, values flip back into
-their slots then scroll to the style prompt. 🎰 slot mode checkbox
-next to roll makes the normal roll button theatrical (persisted).
+art dice for Suno (the AI music generator): a slot machine for style
+prompts. it mashes genre lanes, aesthetics, instruments, vocals,
+production, mood, rhythm, era, structure metatags, and wildcards into
+a style prompt under Suno's ~1000-character limit, ready to paste in.
 
-dataset: every noise at once genre list (glenn mcdonald, 6,280 genres)
-merged with curated world/micro genres (circus/vaudeville/cabaret lanes
-seeded 2026-12-17) + suno tag vocabularies. 8,502 tags total at birth; 9,912 after 2026-12-17 audit vs usesuno playbooks/reference, roo 10,000-prompt count, hookgenius tag analyses, stayen metatag reference (added harmony/arc/exclude categories, plain band/orchestra basics, compound phrases).
+live at https://suno-art-dice.toys.casuconsulto.click
+(also https://ozmos343.github.io/suno-art-dice/)
+
+## what it does
+
+- **roll**: fill every slot at random, or reroll single slots; lock the
+  slots you like and they hold through rerolls. an optional theatrical
+  slot-machine mode rolls fullscreen wheels at randomized rates (tap or
+  Esc to skip).
+- **templates**: built-in slot layouts (e.g. "mash two genres", a
+  circus/vaudeville lane), plus your own, saved in `localStorage`.
+- **history + favorites**: past prompts are kept locally (last 60);
+  star the good ones.
+- **dataset browser**: browse and search the full tag dataset the dice
+  roll from.
+- **expansion**: turn the rolled tags into the structured prose
+  description Suno itself outputs after a generation (genre
+  constituents, instruments, vocal, production, mood, arc). local
+  expansion always works in the page; an optional hosted expansion
+  routes through oz's agent harness after a passcode login (24-hour
+  session, stored only in the browser).
+
+the dataset merges the Every Noise at Once genre list (Glenn McDonald,
+6,280 genres) with curated world/micro genres and Suno tag
+vocabularies — roughly ten thousand tags across the slot categories.
 not literally every genre on earth. yet.
 
-status: toy, live at https://suno-art-dice.toys.casuconsulto.click/
-(also https://ozmos343.github.io/suno-art-dice/). toys copy uses
-absolute /assets/ paths + noindex; this repo keeps relative paths for
-the github pages subpath.
-harness expansion: log in in the toy with the passcode (POST
-api.casuconsulto.click/harness/auth, 24h session in localStorage);
-paste-token is an advanced fallback only.
-rebuild data: `python3 tools/build_data.py`
+## structure
+
+```
+index.html          the page
+assets/app.js       dice, templates, history, expansion, dataset browser
+assets/style.css    styles
+assets/data.json    the tag dataset the dice roll from
+tools/build_data.py rebuilds assets/data.json from its sources
+```
+
+## run / rebuild
+
+no build step; serve statically:
+
+```
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+to rebuild the dataset (the Every Noise parts are read from a local
+`data-parts/` directory if present):
+
+```
+python3 tools/build_data.py
+```
+
+## status / notes
+
+a toy, in the good sense: built to be played with. this repo keeps
+relative asset paths so it works from the GitHub Pages subpath; the
+toys deployment uses absolute paths.
+
+- [docs/history.md](docs/history.md) — dataset history moved out of
+  this readme
